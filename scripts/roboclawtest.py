@@ -13,7 +13,7 @@ sys.path.append(path.join(path.expanduser('~'), 'osr_ws/src/osr-rover-code/ROS/o
 from roboclaw import Roboclaw
 
 if __name__ == "__main__":
-    
+
     address = int(sys.argv[1]) 
     roboclaw0 = Roboclaw("/dev/serial0", 115200)
     roboclaw1 = Roboclaw("/dev/serial1", 115200)

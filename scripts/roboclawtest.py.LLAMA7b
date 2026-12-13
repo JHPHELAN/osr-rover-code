@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+
+import sys
+import os
+import time
+
+from ament_index_python.packages import get_package_share_directory
+from ros2cli.node.direct import DirectNode
+from ros2cli.node.manager import NodeManager
+
+from roboclaw.roboclaw import Roboclaw
+
+def main(args):
+    address = int(args[1])
+    roboclaw0 = Roboclaw("/dev/serial0", 115200)
+    roboclaw1 = Roboclaw("/dev/serial1", 115200)
+    connected0 = roboclaw0.Open() == 1
+    connected1 = roboclaw1.Open() == 1
+    if connected0:
+        print("Connected to /dev/serial0.")
+        print(roboclaw0.ReadVersion(address))
+        print(roboclaw0.ReadEncM1(address))
+    elif connected1:
+        print("Connected to /dev/serial1.")
+        print(roboclaw1.ReadVersion(address))
+        print(roboclaw1.ReadEncM1(address))
+    else:
+        print("Could not open comport /dev/serial0 or /dev/serial1, make sure it has the correct permissions and is available")
+
+if __name__ == "__main__":
+    main(sys.argv)

@@ -14,7 +14,7 @@ def generate_launch_description():
     params_file = os.path.join(osr_bringup_dir, 'config', 'nav2_params.yaml')
 
     ld = LaunchDescription()
-    
+
     # transform tf2_ros
     ld.add_action(Node(
         package='tf2_ros',

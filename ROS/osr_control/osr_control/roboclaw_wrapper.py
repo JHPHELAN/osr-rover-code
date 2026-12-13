@@ -29,56 +29,61 @@ class RoboclawWrapper(Node):
         self.declare_parameters(
             namespace='',
             parameters=[
-                ('baud_rate', None),
-                ('device', None),
-                ('addresses', None),
-                ('roboclaw_mapping', None),
-                ('drive_acceleration_factor', None),
-                ('corner_acceleration_factor', None),
-                ('velocity_timeout', None),
-                ('roboclaw_mapping.drive_left_front.address', None),
-                ('roboclaw_mapping.drive_left_front.channel', None),
-                ('roboclaw_mapping.drive_left_front.ticks_per_rev', None),
-                ('roboclaw_mapping.drive_left_front.gear_ratio', None),
-                ('roboclaw_mapping.drive_left_middle.address', None),
-                ('roboclaw_mapping.drive_left_middle.channel', None),
-                ('roboclaw_mapping.drive_left_middle.ticks_per_rev', None),
-                ('roboclaw_mapping.drive_left_middle.gear_ratio', None),
-                ('roboclaw_mapping.drive_left_back.address', None),
-                ('roboclaw_mapping.drive_left_back.channel', None),
-                ('roboclaw_mapping.drive_left_back.ticks_per_rev', None),
-                ('roboclaw_mapping.drive_left_back.gear_ratio', None),
-                ('roboclaw_mapping.drive_right_front.address', None),
-                ('roboclaw_mapping.drive_right_front.channel', None),
-                ('roboclaw_mapping.drive_right_front.ticks_per_rev', None),
-                ('roboclaw_mapping.drive_right_front.gear_ratio', None),
-                ('roboclaw_mapping.drive_right_middle.address', None),
-                ('roboclaw_mapping.drive_right_middle.channel', None),
-                ('roboclaw_mapping.drive_right_middle.ticks_per_rev', None),
-                ('roboclaw_mapping.drive_right_middle.gear_ratio', None),
-                ('roboclaw_mapping.drive_right_back.address', None),
-                ('roboclaw_mapping.drive_right_back.channel', None),
-                ('roboclaw_mapping.drive_right_back.ticks_per_rev', None),
-                ('roboclaw_mapping.drive_right_back.gear_ratio', None),
-                ('roboclaw_mapping.corner_left_front.address', None),
-                ('roboclaw_mapping.corner_left_front.channel', None),
-                ('roboclaw_mapping.corner_left_front.ticks_per_rev', None),
-                ('roboclaw_mapping.corner_left_front.gear_ratio', None),
-                ('roboclaw_mapping.corner_left_back.address', None),
-                ('roboclaw_mapping.corner_left_back.channel', None),
-                ('roboclaw_mapping.corner_left_back.ticks_per_rev', None),
-                ('roboclaw_mapping.corner_left_back.gear_ratio', None),
-                ('roboclaw_mapping.corner_right_front.address', None),
-                ('roboclaw_mapping.corner_right_front.channel', None),
-                ('roboclaw_mapping.corner_right_front.ticks_per_rev', None),
-                ('roboclaw_mapping.corner_right_front.gear_ratio', None),
-                ('roboclaw_mapping.corner_right_back.address', None),
-                ('roboclaw_mapping.corner_right_back.channel', None),
-                ('roboclaw_mapping.corner_right_back.ticks_per_rev', None),
-                ('roboclaw_mapping.corner_right_back.gear_ratio', None)
+                ('baud_rate', rclpy.Parameter.Type.INTEGER),
+                ('device', rclpy.Parameter.Type.STRING),
+                ('addresses', rclpy.Parameter.Type.INTEGER_ARRAY),
+                ('roboclaw_mapping', rclpy.Parameter.Type.INTEGER),
+                ('drive_acceleration_factor', rclpy.Parameter.Type.DOUBLE),
+                ('corner_acceleration_factor', rclpy.Parameter.Type.DOUBLE),
+                ('velocity_timeout', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.drive_left_front.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_left_front.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.drive_left_front.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_left_front.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.drive_left_middle.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_left_middle.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.drive_left_middle.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_left_middle.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.drive_left_back.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_left_back.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.drive_left_back.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_left_back.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.drive_right_front.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_right_front.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.drive_right_front.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_right_front.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.drive_right_middle.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_right_middle.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.drive_right_middle.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_right_middle.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.drive_right_back.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_right_back.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.drive_right_back.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.drive_right_back.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.corner_left_front.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_left_front.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.corner_left_front.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_left_front.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.corner_left_back.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_left_back.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.corner_left_back.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_left_back.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.corner_right_front.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_right_front.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.corner_right_front.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_right_front.gear_ratio', rclpy.Parameter.Type.DOUBLE),
+                ('roboclaw_mapping.corner_right_back.address', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_right_back.channel', rclpy.Parameter.Type.STRING),
+                ('roboclaw_mapping.corner_right_back.ticks_per_rev', rclpy.Parameter.Type.INTEGER),
+                ('roboclaw_mapping.corner_right_back.gear_ratio', rclpy.Parameter.Type.DOUBLE)
             ]
         )
 
+        self.address = self.get_parameter('addresses').get_parameter_value().integer_array_value
+        # for item in self.address: #DEBUG 2023.12.28 JHP
+        #        print ('address: ', item) #DEBUG 2023.12.28 JHP
+        # for i in range(5):
+        #        print ("self.address[i]: ", i, self.address[i])     #DEBUG
         self.roboclaw_mapping = defaultdict(dict)
         self.roboclaw_mapping["drive_left_front"]["address"] = self.get_parameter('roboclaw_mapping.drive_left_front.address').get_parameter_value().integer_value
         self.roboclaw_mapping["drive_left_middle"]["address"] = self.get_parameter('roboclaw_mapping.drive_left_middle.address').get_parameter_value().integer_value
@@ -144,8 +149,7 @@ class RoboclawWrapper(Node):
         accel_max = 2**15-1
         accel_rate = self.get_parameter('drive_acceleration_factor').get_parameter_value().double_value
         self.drive_accel = int(accel_max * accel_rate)
-        self.velocity_timeout = rclpy.duration.Duration(seconds=self.get_parameter('velocity_timeout').get_parameter_value().double_value, 
-                                                        nanoseconds=0)
+        self.velocity_timeout = rclpy.duration.Duration(seconds=self.get_parameter('velocity_timeout').get_parameter_value().double_value, nanoseconds=0)
         self.time_last_cmd = self.get_clock().now()
 
         self.stop_motors()
@@ -177,7 +181,7 @@ class RoboclawWrapper(Node):
             self.idle_ramp = False
             self.idle = False
             self.time_last_cmd = now
-            
+
         if self.corner_cmd_buffer:
             self.send_corner_buffer(self.corner_cmd_buffer)
             self.corner_cmd_buffer = None
@@ -206,7 +210,7 @@ class RoboclawWrapper(Node):
                 self.get_logger().debug("Idling: full stopping motors")
                 self.stop_motors()
                 self.idle = True
-            
+
             # so that's there's a delay between ramping and full stop
             self.time_last_cmd = now
 
@@ -224,16 +228,21 @@ class RoboclawWrapper(Node):
 
         :raises Exception: when connection to one or more of the roboclaws is unsuccessful
         """
-        serial_port = self.get_parameter('device').get_parameter_value().string_value
+        device = self.get_parameter('device').get_parameter_value().string_value
+        # print('device: ', device)     #DEBUG
+        serial_port = self.get_parameter('device').get_parameter_value().integer_value
+        # print('serial port: ', serial_port)     #DEBUG
         baud_rate = self.get_parameter('baud_rate').get_parameter_value().integer_value
-        self.rc = Roboclaw(serial_port, baud_rate)
+        # print('baud rate: ', baud_rate)     #DEBUG
+        # self.rc = Roboclaw(serial_port, baud_rate)
+        self.rc = Roboclaw(device, baud_rate)
         self.rc.Open()
-        self.address = self.get_parameter('addresses').get_parameter_value().integer_array_value
+        self.address = self.get_parameter('addresses').get_parameter_value().string_array_value
 
         # initialize connection status to successful
         all_connected = True
         for address in self.address:
-            self.get_logger().debug("Attempting to talk to motor controller ''".format(address))
+            self.get_logger().info("Attempting to talk to motor controller ''".format(address))
             version_response = self.rc.ReadVersion(address)
             connected = bool(version_response[0])
             if not connected:
@@ -501,6 +510,10 @@ class RoboclawWrapper(Node):
     def read_battery(self):
         """Read battery voltage from one of the roboclaws as a proxy for all roboclaws"""
         # roboclaw reports value in 10ths of a Volt
+        self.address = self.get_parameter('addresses').get_parameter_value().integer_array_value     # populate self.address[]
+        # print("511 Battery V. self.address[0]: ", self.address[0])     # DEBUG
+        # BatteryVoltage = self.rc.ReadMainBatteryVoltage(self.address[0])[1] / 10.0   #DEBUG
+        # print("BatteryVoltage: ", BatteryVoltage)     #DEBUG
         return self.rc.ReadMainBatteryVoltage(self.address[0])[1] / 10.0
 
     def read_temperatures(self):
@@ -508,7 +521,7 @@ class RoboclawWrapper(Node):
         for i in range(5):
             # reported by roboclaw in 10ths of a Celsius
             temp[i] = self.rc.ReadTemp(self.address[i])[1] / 10.0
-        
+
         return temp
 
     def read_currents(self):
@@ -518,23 +531,29 @@ class RoboclawWrapper(Node):
             # reported by roboclaw in 10ths of an Ampere
             currents[2*i] = currs[1] / 100.0
             currents[(2*i) + 1] = currs[2] / 100.0
-        
+
         return currents
 
     def stop_motors(self):
-        """Stops all motors on Rover"""
-        for i in range(5):
-            self.rc.ForwardM1(self.address[i], 0)
-            self.rc.ForwardM2(self.address[i], 0)
+#        """Stops all motors on Rover"""
+#        for i in range(5):
+#            print('DEBUG i = ', i)     #DEBUG
+#            self.rc.ForwardM1(self.address[i], 0)
+#            self.rc.ForwardM2(self.address[i], 0)
+        for item in self.address:
+            # print('530 item: ', item)   #DEBUG
+            self.rc.ForwardM1(item, 0)
+            self.rc.ForwardM2(item, 0)
 
     def read_errors(self):
         """Checks error status of each motor controller, returns 0 if no errors reported"""
         err = [0] * 5
+        # print("549 err[]: ", err)     # DEBUG
         for i in range(len(self.address)):
             err[i] = self.rc.ReadError(self.address[i])[1]
             if err[i] != 0:
                 self.get_logger().error("Motor controller '{}' reported error code {}".format(self.address[i], err[i]))
-        
+
         return err
 
 

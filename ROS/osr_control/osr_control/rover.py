@@ -22,13 +22,13 @@ class Rover(Node):
         self.declare_parameters(
             namespace='',
             parameters=[
-                ('rover_dimensions.d1', None),
-                ('rover_dimensions.d2', None),
-                ('rover_dimensions.d3', None),
-                ('rover_dimensions.d4', None),
-                ('rover_dimensions.wheel_radius', None),
-                ('drive_no_load_rpm', None),
-                ('enable_odometry', None)
+                ('rover_dimensions.d1', rclpy.Parameter.Type.DOUBLE),
+                ('rover_dimensions.d2', rclpy.Parameter.Type.DOUBLE),
+                ('rover_dimensions.d3', rclpy.Parameter.Type.DOUBLE),
+                ('rover_dimensions.d4', rclpy.Parameter.Type.DOUBLE),
+                ('rover_dimensions.wheel_radius', rclpy.Parameter.Type.DOUBLE),
+                ('drive_no_load_rpm', rclpy.Parameter.Type.DOUBLE),
+                ('enable_odometry', True)
             ]
         )
         self.d1 = self.get_parameter('rover_dimensions.d1').get_parameter_value().double_value
@@ -45,7 +45,7 @@ class Rover(Node):
         drive_no_load_rpm = self.get_parameter(
             "drive_no_load_rpm").get_parameter_value().double_value
         self.max_vel = self.wheel_radius * drive_no_load_rpm / 60 * 2 * math.pi  # [m/s]
-        self.should_calculate_odom = self.get_parameter("enable_odometry").get_parameter_value().bool_value
+        self.should_calculate_odom = self.get_parameter("enable_odometry")
         if self.should_calculate_odom:
             self.get_logger().info("Calculting wheel odometry and publishing to /odom topic")
             self.odometry = Odometry()
