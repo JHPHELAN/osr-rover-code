@@ -1,8 +1,10 @@
 import math
+import signal
 from functools import partial
 
 import rclpy
 from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
 import tf2_ros
 
 from sensor_msgs.msg import JointState
@@ -45,7 +47,7 @@ class Rover(Node):
         drive_no_load_rpm = self.get_parameter(
             "drive_no_load_rpm").get_parameter_value().double_value
         self.max_vel = self.wheel_radius * drive_no_load_rpm / 60 * 2 * math.pi  # [m/s]
-        self.should_calculate_odom = self.get_parameter("enable_odometry")
+        self.should_calculate_odom = self.get_parameter("enable_odometry").value
         if self.should_calculate_odom:
             self.get_logger().info("Calculting wheel odometry and publishing to /odom topic")
             self.odometry = Odometry()
@@ -361,9 +363,14 @@ def main(args=None):
 
     rover = Rover()
 
-    rclpy.spin(rover)
-    rover.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(rover)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)  # a 2nd Ctrl-C must not interrupt the cleanup
+        rover.destroy_node()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':

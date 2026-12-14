@@ -1,9 +1,11 @@
 import serial
 import math
+import signal
 from collections import defaultdict
 
 import rclpy
 from rclpy.node import Node
+from rclpy.executors import ExternalShutdownException
 
 from osr_control.roboclaw import Roboclaw
 
@@ -562,10 +564,15 @@ def main(args=None):
 
     wrapper = RoboclawWrapper()
 
-    rclpy.spin(wrapper)
-    wrapper.stop_motors()
-    wrapper.destroy_node()
-    rclpy.shutdown()
+    try:
+        rclpy.spin(wrapper)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
+    finally:
+        signal.signal(signal.SIGINT, signal.SIG_IGN)  # a 2nd Ctrl-C must not interrupt stop_motors()
+        wrapper.stop_motors()
+        wrapper.destroy_node()
+        rclpy.try_shutdown()
 
 if __name__ == "__main__":
     main()
